@@ -8,6 +8,12 @@ console.log(`Hello ${name}`);
 const server = http.createServer((req, res) => {
   const { method, url } = req;
 
+  if (url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('OK');
+    return;
+  }
+
   if (method === 'GET' && url === '/') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end(`Hello ${name} - version 2 from ${os.hostname()}`);
